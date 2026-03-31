@@ -1,0 +1,287 @@
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --text: #1d2640;
+  --muted: #5f6c8c;
+  --primary: #4a64ff;
+  --danger: #ff5c5c;
+  --success: #37b24d;
+  --border: #d8e0f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ecefff 0%, #f4f7ff 45%, #eef2ff 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.container {
+  width: min(860px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+}
+
+header p {
+  margin: .75rem auto 0;
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 70px rgba(90, 107, 183, .08);
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.form {
+  display: grid;
+  gap: .65rem;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form input {
+  width: 100%;
+  padding: .9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.form button {
+  width: fit-content;
+  padding: .95rem 1.4rem;
+  background: var(--primary);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.form button:hover {
+  background: #3b52e4;
+}
+
+.download-link {
+  display: inline-block;
+  margin-top: .75rem;
+  color: #fff;
+  background: #37b24d;
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.download-link:hover {
+  background: #2f9e44;
+}
+
+.student-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rankings {
+  display: grid;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.ranking-card {
+  background: #f8fbff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ranking-card h3 {
+  margin: 0;
+  padding: .75rem;
+  background: rgba(74, 100, 255, .08);
+  font-size: .95rem;
+}
+
+.ranking-list {
+  list-style: none;
+  padding: .75rem;
+  margin: 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.ranking-list li {
+  padding: .6rem .85rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.ranking-list li.empty-state {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+}
+
+.student-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.student-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .8rem;
+  align-items: center;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.student-avatar {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: rgba(245, 247, 255, .85);
+  padding: .5rem;
+}
+
+.student-info {
+  display: grid;
+  gap: .45rem;
+}
+
+.student-input-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.student-total {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: .75rem;
+  margin-top: .75rem;
+}
+
+.activity-item {
+  display: grid;
+  gap: .35rem;
+}
+
+.activity-item label {
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.activity-input,
+.student-points-input {
+  width: 100%;
+  padding: .75rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .95rem;
+  margin: 0;
+}
+
+.student-info strong {
+  font-size: 1.05rem;
+}
+
+.student-info span {
+  color: var(--muted);
+}
+
+.student-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  border: none;
+  border-radius: 12px;
+  padding: .7rem .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.add-button {
+  background: var(--success);
+  color: white;
+}
+
+.remove-button {
+  background: var(--danger);
+  color: white;
+}
+
+.delete-button {
+  background: #8f97ac;
+  color: white;
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+@media (max-width: 620px) {
+  .student-item {
+    grid-template-columns: 1fr;
+  }
+
+  .student-actions {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Pontos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Placar Pokémon</h1>
+      <p>Cadastre alunos e contabilize pontos para cada um.</p>
+    </header>
+
+    <section class="card">
+      <form id="student-form" class="form">
+        <label for="student-name">Nome do aluno</label>
+        <input type="text" id="student-name" placeholder="Digite o nome do aluno" autocomplete="off">
+
+        <label for="student-pokemon">Escolha o Pokémon</label>
+        <select id="student-pokemon">
+          <option value="charmander">Charmander</option>
+          <option value="squirtle">Squirtle</option>
+          <option value="bulbasaur">Bulbassauro</option>
+        </select>
+
+        
+        <button type="submit">Adicionar aluno</button>
+        <a class="download-link" href="download.html">Abrir página de download de dados</a>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="student-header">
+        <h2>Alunos</h2>
+        <span id="student-count">0 alunos</span>
+      </div>
+
+      <div class="rankings">
+        <div class="ranking-card">
+          <h3>Ranking geral</h3>
+          <ol id="overall-ranking" class="ranking-list">
+            <li class="empty-state">Sem alunos ainda.</li>
+          </ol>
+        </div>
+
+        <div class="ranking-card">
+          <h3>Top Charmander</h3>
+          <ol id="charmander-ranking" class="ranking-list">
+            <li class="empty-state">Sem alunos ainda.</li>
+          </ol>
+        </div>
+
+        <div class="ranking-card">
+          <h3>Top Squirtle</h3>
+          <ol id="squirtle-ranking" class="ranking-list">
+            <li class="empty-state">Sem alunos ainda.</li>
+          </ol>
+        </div>
+
+        <div class="ranking-card">
+          <h3>Top Bulbassauro</h3>
+          <ol id="bulbasaur-ranking" class="ranking-list">
+            <li class="empty-state">Sem alunos ainda.</li>
+          </ol>
+        </div>
+      </div>
+
+      <ul id="student-list" class="student-list">
+        <li class="empty-state">Nenhum aluno cadastrado ainda.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

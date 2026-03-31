@@ -1,0 +1,340 @@
+{
+  "students": [
+    {
+      "name": "Antonio Carlos",
+      "species": "charmander",
+      "activities": [
+        19,
+        18,
+        9,
+        5,
+        17,
+        18,
+        12,
+        15,
+        18,
+        15
+      ]
+    },
+    {
+      "name": "Arthur",
+      "species": "squirtle",
+      "activities": [
+        31,
+        6,
+        10,
+        7,
+        8,
+        8,
+        5,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "Biaggio",
+      "species": "charmander",
+      "activities": [
+        14,
+        11,
+        16,
+        7,
+        11,
+        14,
+        26,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "name": "Yuri",
+      "species": "bulbasaur",
+      "activities": [
+        25,
+        14,
+        19,
+        24,
+        21,
+        17,
+        25,
+        22,
+        16,
+        24
+      ]
+    },
+    {
+      "name": "Adones",
+      "species": "squirtle",
+      "activities": [
+        24,
+        16,
+        12,
+        18,
+        18,
+        16,
+        19,
+        17,
+        17,
+        15
+      ]
+    },
+    {
+      "name": "Chico",
+      "species": "charmander",
+      "activities": [
+        5,
+        8,
+        8,
+        7,
+        6,
+        9,
+        8,
+        10,
+        9,
+        8
+      ]
+    },
+    {
+      "name": "Evanderson",
+      "species": "charmander",
+      "activities": [
+        11,
+        13,
+        13,
+        14,
+        12,
+        12,
+        16,
+        16,
+        16,
+        13
+      ]
+    },
+    {
+      "name": "Galvão",
+      "species": "bulbasaur",
+      "activities": [
+        11,
+        14,
+        11,
+        12,
+        14,
+        12,
+        12,
+        6,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "Gabriel Dias",
+      "species": "squirtle",
+      "activities": [
+        21,
+        23,
+        16,
+        29,
+        24,
+        20,
+        23,
+        11,
+        20,
+        22
+      ]
+    },
+    {
+      "name": "Gabriel Remigio",
+      "species": "bulbasaur",
+      "activities": [
+        5,
+        6,
+        6,
+        7,
+        6,
+        7,
+        6,
+        10,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Gabriel Rocha",
+      "species": "bulbasaur",
+      "activities": [
+        26,
+        16,
+        23,
+        22,
+        26,
+        22,
+        13,
+        18,
+        22,
+        15
+      ]
+    },
+    {
+      "name": "Helena",
+      "species": "bulbasaur",
+      "activities": [
+        10,
+        9,
+        16,
+        6,
+        11,
+        13,
+        9,
+        2,
+        9,
+        15
+      ]
+    },
+    {
+      "name": "Hellen",
+      "species": "charmander",
+      "activities": [
+        19,
+        15,
+        25,
+        28,
+        15,
+        16,
+        20,
+        28,
+        23,
+        15
+      ]
+    },
+    {
+      "name": "Jonatha",
+      "species": "charmander",
+      "activities": [
+        5,
+        8,
+        8,
+        7,
+        6,
+        5,
+        8,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "name": "Kaio",
+      "species": "bulbasaur",
+      "activities": [
+        9,
+        9,
+        5,
+        6,
+        7,
+        6,
+        6,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "name": "Kauan",
+      "species": "charmander",
+      "activities": [
+        16,
+        10,
+        13,
+        11,
+        13,
+        12,
+        12,
+        12,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "Lorena",
+      "species": "squirtle",
+      "activities": [
+        5,
+        6,
+        7,
+        7,
+        5,
+        6,
+        8,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Marcos",
+      "species": "charmander",
+      "activities": [
+        30,
+        21,
+        19,
+        17,
+        14,
+        13,
+        27,
+        15,
+        24,
+        23
+      ]
+    },
+    {
+      "name": "Matheus",
+      "species": "charmander",
+      "activities": [
+        5,
+        7,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7,
+        8,
+        7
+      ]
+    },
+    {
+      "name": "Miguel",
+      "species": "charmander",
+      "activities": [
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        9,
+        7,
+        7
+      ]
+    },
+    {
+      "name": "Pedro",
+      "species": "bulbasaur",
+      "activities": [
+        12,
+        16,
+        15,
+        15,
+        14,
+        14,
+        14,
+        8,
+        15,
+        15
+      ]
+    }
+  ]
+}

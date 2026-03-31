@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download de dados</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .download-page {
+      width: min(720px, 100%);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 70px rgba(90, 107, 183, .08);
+    }
+    .download-page h1 {
+      margin-top: 0;
+    }
+    .download-actions {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .download-actions a,
+    .download-actions button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .85rem 1.2rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .download-actions a[aria-disabled="true"] {
+      opacity: .6;
+      pointer-events: none;
+      cursor: default;
+    }
+    .download-meta {
+      color: var(--muted);
+    }
+    pre {
+      margin: 1rem 0 0;
+      padding: 1rem;
+      background: #f7f9ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 28rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="download-page">
+    <h1>Download de dados</h1>
+    <p class="download-meta">Clique no botão abaixo para baixar o arquivo atualizado <code>dados.json</code>.</p>
+
+    <div class="download-actions">
+      <a id="download-button" href="#" download="dados.json">Baixar dados.json</a>
+      <button id="refresh-button" type="button">Atualizar dados</button>
+      <a href="index.html">Voltar ao app</a>
+    </div>
+
+    <p class="download-meta" id="status">Carregando dados...</p>
+    <pre id="json-preview"></pre>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'pokemon-students-data';
+    const DATA_FILE = 'dados.json';
+    let currentData = { students: [] };
+    let blobUrl = null;
+
+    function setDownloadLink(data) {
+      if (blobUrl) {
+        URL.revokeObjectURL(blobUrl);
+      }
+      const content = JSON.stringify(data, null, 2);
+      const blob = new Blob([content], { type: 'application/json' });
+      blobUrl = URL.createObjectURL(blob);
+      const downloadButton = document.getElementById('download-button');
+      downloadButton.href = blobUrl;
+      downloadButton.setAttribute('download', 'dados.json');
+    }
+
+    function showData(data) {
+      currentData = data;
+      setDownloadLink(data);
+      document.getElementById('status').textContent = `${data.students.length} aluno${data.students.length === 1 ? '' : 's'} disponível(is) para download.`;
+      document.getElementById('json-preview').textContent = JSON.stringify(data, null, 2);
+    }
+
+    function getStoredData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.students)) return null;
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    async function fetchDataFile() {
+      try {
+        const response = await fetch(DATA_FILE, { cache: 'no-store' });
+        if (!response.ok) return null;
+        const data = await response.json();
+        if (!data || !Array.isArray(data.students)) return null;
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadData() {
+      const stored = getStoredData();
+      if (stored) {
+        showData(stored);
+        return;
+      }
+
+      const fileData = await fetchDataFile();
+      if (fileData) {
+        showData(fileData);
+        return;
+      }
+
+      showData({ students: [] });
+    }
+
+    document.getElementById('refresh-button').addEventListener('click', loadData);
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY) {
+        loadData();
+      }
+    });
+
+    window.addEventListener('load', loadData);
+  </script>
+</body>
+</html>
